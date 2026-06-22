@@ -1,0 +1,528 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Image Processing Study Buddy - MS AI</title>
+    
+    <!-- Google Fonts: Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    
+    <!-- KaTeX CSS for LaTeX math rendering -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.css" crossorigin="anonymous">
+    
+    <!-- PrismJS Theme for code syntax highlighting -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/themes/prism-tomorrow.min.css">
+    
+    <!-- Custom CSS -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <div class="logo-icon">
+                    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z"/></svg>
+                </div>
+                <h2>DIP Agent</h2>
+                <span class="badge">MS AI</span>
+            </div>
+            
+            <nav class="sidebar-nav">
+                <button class="nav-item active" data-tab="chat">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 15a2 2 0 0 1-2 2H7l-4 4V5a2 2 0 0 1 2-2h14a2 2 0 0 1 2 2z"/></svg>
+                    <span>Chat Tutor</span>
+                </button>
+                <button class="nav-item" data-tab="concepts">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20M4 4.5A2.5 2.5 0 0 1 6.5 2H20v20H6.5a2.5 2.5 0 0 1-2.5-2.5V4.5z"/></svg>
+                    <span>Concept Guide</span>
+                </button>
+                <button class="nav-item" data-tab="quiz">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="9" y1="15" x2="10" y2="15"/><line x1="9" y1="9" x2="10" y2="9"/><line x1="9" y1="12" x2="10" y2="12"/><line x1="13" y1="15" x2="15" y2="15"/><line x1="13" y1="12" x2="15" y2="12"/></svg>
+                    <span>Practice Quiz</span>
+                </button>
+                <button class="nav-item" data-tab="flashcards">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2" ry="2"/><line x1="3" y1="9" x2="21" y2="9"/><line x1="9" y1="21" x2="9" y2="9"/></svg>
+                    <span>Flashcards</span>
+                </button>
+                <button class="nav-item" data-tab="library">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 19a2 2 0 0 1-2 2H4a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h5l2 3h9a2 2 0 0 1 2 2z"/></svg>
+                    <span>My Library</span>
+                </button>
+                <button class="nav-item" data-tab="settings">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 1 1-2.83 2.83l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-4 0v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 1 1-2.83-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1 0-4h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 1 1 2.83-2.83l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 4 0v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 1 1 2.83 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 0 4h-.09a1.65 1.65 0 0 0-1.51 1z"/></svg>
+                    <span>Settings</span>
+                </button>
+            </nav>
+            
+            <div class="sidebar-status">
+                <div class="status-title">System Status</div>
+                <div class="status-item" id="pinecone-status">
+                    <span class="status-indicator offline"></span>
+                    <span>Pinecone: Not Initialized</span>
+                </div>
+                <div class="status-item" id="nomic-status">
+                    <span class="status-indicator offline"></span>
+                    <span>Nomic Embedding API</span>
+                </div>
+                <div class="status-item" id="groq-status">
+                    <span class="status-indicator offline"></span>
+                    <span>LLM API (Groq)</span>
+                </div>
+            </div>
+        </aside>
+        
+        <!-- Main Panel Content -->
+        <main class="main-content">
+            
+            <!-- Chat Tutor Panel -->
+            <section id="chat-panel" class="tab-panel active">
+                <div class="panel-header">
+                    <div>
+                        <h1>DIP Agent Chat</h1>
+                        <p class="subtitle">Graduate-level Digital Image Processing tutoring using your lecture slides</p>
+                    </div>
+                    <div class="header-actions">
+                        <select id="chat-tutor-mode" class="select-styled">
+                            <option value="exam_prep">📝 Exam Prep Mode</option>
+                            <option value="socratic_tutor">🎓 Socratic Mode</option>
+                            <option value="simple_explainer">💡 Simple Analogy Mode</option>
+                        </select>
+                        <button id="clear-chat-btn" class="btn-secondary">Clear Chat</button>
+                    </div>
+                </div>
+                
+                <div class="chat-workspace">
+                    <div class="chat-container">
+                        <div class="messages-list" id="chat-messages">
+                            <!-- Welcome Message -->
+                            <div class="message system-message">
+                                <div class="message-content">
+                                    <h3>Welcome to Digital Image Processing Study Buddy! 🖼️🧠</h3>
+                                    <p>I am your RAG-driven AI agent designed to help you prepare for your MS AI Digital Image Processing final exam.</p>
+                                    <p>How to study with this application:</p>
+                                    <ul>
+                                        <li>Go to <strong>My Library</strong> and upload your lecture slide PDFs, textbooks, or class notes.</li>
+                                        <li>Type questions in the input below. I will query <strong>Pinecone</strong>, fetch the most relevant slide segments using <strong>Nomic Embeddings</strong>, and answer using the <strong>Groq</strong> model.</li>
+                                        <li>Render complex LaTeX math, filter formulas, and Fourier equations by typing them in the chat.</li>
+                                        <li>Test your exam readiness by generating quizzes or practice cards in the respective hubs!</li>
+                                    </ul>
+                                    <p class="hint">Please configure your Pinecone, Nomic, and Groq API keys in <strong>Settings</strong> to start indexing and chatting!</p>
+                                </div>
+                            </div>
+                        </div>
+                        
+                        <div class="chat-input-wrapper">
+                            <textarea id="chat-input" placeholder="Ask a DIP question (e.g., 'Explain the difference between Butterworth and Gaussian lowpass filter equations')..." rows="1"></textarea>
+                            <button id="send-btn" class="btn-primary">
+                                <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5"><line x1="22" y1="2" x2="11" y2="13"/><polygon points="22 2 15 22 11 13 2 9 22 2"/></svg>
+                            </button>
+                        </div>
+                    </div>
+                    
+                    <!-- Sources Sidebar -->
+                    <div class="sources-sidebar" id="sources-sidebar">
+                        <div class="sources-header">
+                            <h3>Course Context Retrieved</h3>
+                            <span class="sources-count" id="sources-count">0 chunks</span>
+                        </div>
+                        <div class="sources-list" id="sources-list">
+                            <div class="no-sources">No sources retrieved yet. Submit a query to see matching database chunks.</div>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Concept Guide Panel -->
+            <section id="concepts-panel" class="tab-panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>DIP Core Concept Guides</h1>
+                        <p class="subtitle">Quick guides synthesizing lecture slides, mathematical proofs, and filters</p>
+                    </div>
+                </div>
+                
+                <div class="concepts-grid">
+                    <div class="concept-card" data-topic="Spatial Filtering, Convolutions, and Image Histograms">
+                        <div class="concept-icon">🧮</div>
+                        <h3>Spatial Filtering & Histograms</h3>
+                        <p>Histogram Equalization, spatial convolution kernels (Laplacian, Sobel, Gaussian smoothing, boundary padding).</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                    <div class="concept-card" data-topic="2D Fourier Transform (DFT, FFT) and Frequency Domain Filtering">
+                        <div class="concept-icon">⚡</div>
+                        <h3>Fourier & Frequency Filters</h3>
+                        <p>2D Discrete Fourier Transform properties, FFT center shift, Butterworth, Gaussian, and Homomorphic filtering.</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                    <div class="concept-card" data-topic="Image Degradation, Restoration Models, and Wiener Filtering">
+                        <div class="concept-icon">🧹</div>
+                        <h3>Image Restoration & Noise</h3>
+                        <p>Degradation transfer functions, noise distributions (Gaussian, Salt-and-Pepper), Inverse Filtering, and Wiener Filter derivations.</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                    <div class="concept-card" data-topic="Color Image Processing and Models (RGB, HSI, YCbCr)">
+                        <div class="concept-icon">🎨</div>
+                        <h3>Color Image Processing</h3>
+                        <p>Color fundamentals, transformation functions, HSI to RGB mathematical conversions, and full-color segmentations.</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                    <div class="concept-card" data-topic="Image Compression Redundancies and JPEG Standard math">
+                        <div class="concept-icon">📉</div>
+                        <h3>Image Compression</h3>
+                        <p>Coding, interpixel, and psychovisual redundancies, Huffman / Run-length coding, 2D DCT, and the JPEG pipeline.</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                    <div class="concept-card" data-topic="Morphological Operations (Dilation, Erosion, Opening, Closing, Hit-or-Miss)">
+                        <div class="concept-icon">🧩</div>
+                        <h3>Morphological Processing</h3>
+                        <p>Erosion, dilation, opening/closing properties, boundary extraction, region filling, and the Hit-or-Miss transform.</p>
+                        <button class="btn-outline-card">Generate Guide</button>
+                    </div>
+                </div>
+                
+                <div class="concept-guide-viewer hidden" id="concept-viewer">
+                    <div class="viewer-header">
+                        <h2 id="concept-viewer-title">Topic</h2>
+                        <button class="btn-secondary" id="close-viewer-btn">Back to Cards</button>
+                    </div>
+                    <div class="viewer-body markdown-content" id="concept-viewer-content">
+                        <!-- Custom rendered content goes here -->
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Practice Quiz Panel -->
+            <section id="quiz-panel" class="tab-panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>DIP Practice Quiz Hub</h1>
+                        <p class="subtitle">Test your digital image processing exam prep with vector-indexed course content</p>
+                    </div>
+                </div>
+                
+                <div class="quiz-setup" id="quiz-setup">
+                    <div class="card-glass">
+                        <h2>Configure Your Practice Quiz</h2>
+                        <p>Select a subject topic or choose one of your uploaded lecture files. The agent will read Pinecone vectors and compile a customized 5-question test with answers and math derivations.</p>
+                        
+                        <div class="form-group">
+                            <label for="quiz-source">Select Study Topic or Document Source:</label>
+                            <select id="quiz-source" class="input-styled">
+                                <option value="2D Fourier Transform and Frequency Domain Filtering">Fourier Transform & FFT Properties</option>
+                                <option value="Spatial Filtering, kernels, and Histogram Equalization math">Spatial Convolution & Histograms</option>
+                                <option value="Image Restoration, degradation models, Wiener filter formula">Image Restoration & Wiener Filtering</option>
+                                <option value="Image Compression redundancies and JPEG pipeline">Image Compression (JPEG, DCT, Huffman)</option>
+                                <option value="Otsu's Thresholding, Edge Detection (Sobel, Canny), Image Segmentation">Image Segmentation & Edge Detection</option>
+                                <option value="everything">All Uploaded Lecture Materials (Global Search)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group custom-quiz-topic">
+                            <label for="quiz-custom-topic">Or enter a custom subtopic / equation to test on:</label>
+                            <input type="text" id="quiz-custom-topic" class="input-styled" placeholder="e.g., Butterworth transfer function, Otsu's variance, Homomorphic filtering">
+                        </div>
+                        
+                        <button id="generate-quiz-btn" class="btn-primary btn-large">Start Custom Exam</button>
+                    </div>
+                </div>
+                
+                <div class="quiz-workspace hidden" id="quiz-workspace">
+                    <div class="quiz-progress-bar">
+                        <div class="progress-fill" id="quiz-progress-fill" style="width: 0%;"></div>
+                    </div>
+                    
+                    <div class="card-glass question-card">
+                        <div class="question-header">
+                            <span class="question-number" id="question-number">Question 1 of 5</span>
+                            <span class="score-display" id="live-score">Score: 0/0</span>
+                        </div>
+                        <h2 class="question-text markdown-content" id="question-text">Loading question...</h2>
+                        
+                        <div class="options-list" id="options-list">
+                            <!-- Options buttons will be generated dynamically -->
+                        </div>
+                        
+                        <div class="explanation-box hidden" id="explanation-box">
+                            <h4 id="explanation-status">Correct!</h4>
+                            <div id="explanation-text" class="markdown-content">Explanation details here.</div>
+                        </div>
+                        
+                        <div class="question-footer">
+                            <button id="next-question-btn" class="btn-primary hidden">Next Question</button>
+                            <button id="exit-quiz-btn" class="btn-secondary">Quit Quiz</button>
+                        </div>
+                    </div>
+                </div>
+                
+                <div class="quiz-results hidden" id="quiz-results">
+                    <div class="card-glass text-center">
+                        <div class="trophy-icon">🏆</div>
+                        <h2>Practice Exam Completed!</h2>
+                        <p class="score-summary" id="final-score-summary">You scored 4 out of 5</p>
+                        <p id="quiz-grade-comment">Excellent job! You are well prepared for these topics.</p>
+                        <div class="btn-row">
+                            <button id="retry-quiz-btn" class="btn-primary">Take Another Quiz</button>
+                            <button id="go-to-chat-btn" class="btn-secondary">Ask Tutor Questions</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Flashcards Panel -->
+            <section id="flashcards-panel" class="tab-panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>DIP Terminology Flashcards</h1>
+                        <p class="subtitle">Quick-fire card decks generated from your uploaded lectures</p>
+                    </div>
+                </div>
+                
+                <div class="flashcards-setup" id="flashcards-setup">
+                    <div class="card-glass">
+                        <h2>Select Vocabulary Theme</h2>
+                        <p>Generate vocabulary flashcards to memorize equations and terms for the final exam. Flipping cards helps retain Fourier rules, color transforms, and filtering derivations.</p>
+                        
+                        <div class="form-group">
+                            <label for="card-theme">Choose Study Theme:</label>
+                            <select id="card-theme" class="input-styled">
+                                <option value="Spatial filters, smoothing, sharpening, and histograms">Spatial Domain & Filtering</option>
+                                <option value="Discrete Fourier Transform, frequency domain, and highpass/lowpass transfer functions">Fourier & Frequency Domain</option>
+                                <option value="Image Degradation, noise probability density functions, and restoration filtering">Restoration & Noise Models</option>
+                                <option value="Morphological operations, dilation, erosion, opening, closing, hit-or-miss">Morphological Operations</option>
+                                <option value="Image Compression redundancies, coder models, JPEG pipeline">Image Compression Standards</option>
+                                <option value="everything">Global Search (All Uploaded Lectures)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="card-custom-theme">Or enter a custom term/topic:</label>
+                            <input type="text" id="card-custom-theme" class="input-styled" placeholder="e.g. Otsu thresholds, HSI color coordinates, Wiener equations">
+                        </div>
+                        
+                        <button id="generate-cards-btn" class="btn-primary btn-large">Generate Flashcards</button>
+                    </div>
+                </div>
+                
+                <div class="flashcards-workspace hidden" id="flashcards-workspace">
+                    <div class="flashcard-container">
+                        <!-- 3D Flip Card -->
+                        <div class="flashcard" id="flashcard">
+                            <div class="card-face card-front">
+                                <span class="card-side-label">TERM / QUESTION</span>
+                                <h2 id="card-term">Loading term...</h2>
+                                <p class="card-instruction">Click card to reveal definition</p>
+                            </div>
+                            <div class="card-face card-back">
+                                <span class="card-side-label">DEFINITION / FORMULA</span>
+                                <div id="card-definition" class="markdown-content">Loading definition...</div>
+                                <p class="card-instruction">Click card to see term again</p>
+                            </div>
+                        </div>
+                    </div>
+                    
+                    <div class="deck-controls">
+                        <span id="deck-progress">Card 1 of 6</span>
+                        <div class="rating-buttons">
+                            <button id="review-later-btn" class="btn-danger">Review Later</button>
+                            <button id="mastered-btn" class="btn-success">Mastered</button>
+                        </div>
+                        <div class="nav-buttons">
+                            <button id="prev-card-btn" class="btn-secondary">◀ Prev</button>
+                            <button id="next-card-btn" class="btn-secondary">Next ▶</button>
+                        </div>
+                    </div>
+                    
+                    <div class="deck-footer">
+                        <button id="exit-deck-btn" class="btn-outline">Choose Another Theme</button>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Library Panel -->
+            <section id="library-panel" class="tab-panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>DIP Document Library</h1>
+                        <p class="subtitle">Upload lecture PDFs, slides, assignments, and notes to index in Pinecone</p>
+                    </div>
+                </div>
+                
+                <div class="library-grid">
+                    <!-- File Upload Box -->
+                    <div class="card-glass upload-card">
+                        <h2>Add Lecture Files</h2>
+                        <p class="small-text text-muted">Uploaded PDFs/docs are read, split, embedded via Nomic Embed Text, and indexed in your Pinecone vector store.</p>
+                        
+                        <div class="upload-dropzone" id="dropzone">
+                            <svg width="40" height="40" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4M17 8l-5-5-5 5M12 3v12"/></svg>
+                            <p>Drag and drop slides here, or <span>browse local files</span></p>
+                            <input type="file" id="file-input" accept=".pdf,.docx,.txt,.md,.py" hidden>
+                        </div>
+                        <div class="upload-progress-container hidden" id="upload-progress-container">
+                            <div class="upload-progress-header">
+                                <span id="upload-filename">lecture1.pdf</span>
+                                <span id="upload-pct">0%</span>
+                            </div>
+                            <div class="upload-progress-bar">
+                                <div class="progress-fill" id="upload-progress-fill"></div>
+                            </div>
+                            <span class="upload-status-text" id="upload-status-text">Embedding chunks via Nomic...</span>
+                        </div>
+                        
+                        <div class="file-limits">
+                            <span>Supported: PDF, DOCX, TXT, MD, PY</span>
+                            <span>Max size: 30MB</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Indexed Files List -->
+                    <div class="card-glass library-list-card">
+                        <h2>Currently Indexed Lecture Slides</h2>
+                        <p class="small-text text-muted" id="library-stats">Loading library stats...</p>
+                        
+                        <div class="library-table-container">
+                            <table class="library-table">
+                                <thead>
+                                    <tr>
+                                        <th>File Name</th>
+                                        <th>Chunks</th>
+                                        <th>Pages</th>
+                                        <th>Actions</th>
+                                    </tr>
+                                </thead>
+                                <tbody id="library-tbody">
+                                    <!-- Dynamic rows -->
+                                    <tr class="empty-row">
+                                        <td colspan="4">No lectures uploaded yet. Drag and drop slides to populate your database.</td>
+                                    </tr>
+                                </tbody>
+                            </table>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+            <!-- Settings Panel -->
+            <section id="settings-panel" class="tab-panel">
+                <div class="panel-header">
+                    <div>
+                        <h1>RAG Configuration & Credentials</h1>
+                        <p class="subtitle">Configure your Pinecone connection, Nomic Embed Key, and Groq LLM settings</p>
+                    </div>
+                </div>
+                
+                <div class="settings-grid">
+                    <!-- LLM Configuration (Groq) -->
+                    <div class="card-glass">
+                        <h2>1. Groq LLM Setup</h2>
+                        <p class="small-text text-muted">Configures the main text synthesis engine using Groq API.</p>
+                        
+                        <div class="form-group">
+                            <label for="settings-groq-key">Groq API Key:</label>
+                            <input type="password" id="settings-groq-key" class="input-styled" placeholder="gsk_...">
+                            <span class="help-text">Obtain a free/tier API key from the <a href="https://console.groq.com/" target="_blank">Groq Console</a>.</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-groq-model">Groq Model:</label>
+                            <select id="settings-groq-model" class="input-styled">
+                                <option value="llama-3.3-70b-versatile">llama-3.3-70b-versatile (Smartest, recommended for derivations)</option>
+                                <option value="llama-3.1-8b-instant">llama-3.1-8b-instant (Blazing fast response)</option>
+                                <option value="mixtral-8x7b-32768">mixtral-8x7b-32768 (MoE architecture)</option>
+                            </select>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-temp">Temperature (Creativity): <span id="temp-val">0.3</span></label>
+                            <input type="range" id="settings-temp" min="0.0" max="1.0" step="0.1" value="0.3" class="slider-styled">
+                            <span class="help-text">Low temperature (0.1 - 0.3) is recommended for precise formula derivations.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Embedding Configuration (Nomic) -->
+                    <div class="card-glass">
+                        <h2>2. Nomic Embedding Setup</h2>
+                        <p class="small-text text-muted">Powers text-to-vector transformations for document retrieval.</p>
+                        
+                        <div class="form-group">
+                            <label for="settings-nomic-key">Nomic API Key:</label>
+                            <input type="password" id="settings-nomic-key" class="input-styled" placeholder="nk-...">
+                            <span class="help-text">Create an API key from the <a href="https://atlas.nomic.ai/" target="_blank">Nomic Atlas Dashboard</a>.</span>
+                        </div>
+                    </div>
+                    
+                    <!-- Vector DB Configuration (Pinecone) -->
+                    <div class="card-glass">
+                        <h2>3. Pinecone Database Setup</h2>
+                        <p class="small-text text-muted">Stores and retrieves 768-dimension vectors generated by Nomic.</p>
+                        
+                        <div class="form-group">
+                            <label for="settings-pinecone-key">Pinecone API Key:</label>
+                            <input type="password" id="settings-pinecone-key" class="input-styled" placeholder="pcsk_...">
+                            <span class="help-text">Obtain your API Key from the <a href="https://app.pinecone.io/" target="_blank">Pinecone Console</a>.</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-pinecone-index">Pinecone Index Name:</label>
+                            <input type="text" id="settings-pinecone-index" class="input-styled" placeholder="dip-rag-index">
+                            <span class="help-text">If this index does not exist in your account, we will attempt to create a serverless 768-dim index.</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-pinecone-env">Pinecone Serverless Region:</label>
+                            <input type="text" id="settings-pinecone-env" class="input-styled" placeholder="us-east-1">
+                            <span class="help-text">Serverless spec region. Defaults to <code>us-east-1</code> (AWS).</span>
+                        </div>
+                    </div>
+                    
+                    <!-- RAG Chunking Parameters -->
+                    <div class="card-glass">
+                        <h2>4. RAG Chunking Parameters</h2>
+                        <p class="small-text text-muted">Configure how slides and notes are split before uploading.</p>
+                        
+                        <div class="form-group">
+                            <label for="settings-chunk-size">Chunk Size (Characters): <span id="chunk-size-val">800</span></label>
+                            <input type="range" id="settings-chunk-size" min="200" max="2000" step="50" value="800" class="slider-styled">
+                            <span class="help-text">Larger values keep larger equations intact; smaller values isolate precise keywords.</span>
+                        </div>
+                        
+                        <div class="form-group">
+                            <label for="settings-chunk-overlap">Chunk Overlap (Characters): <span id="chunk-overlap-val">150</span></label>
+                            <input type="range" id="settings-chunk-overlap" min="0" max="500" step="10" value="150" class="slider-styled">
+                        </div>
+                        
+                        <div class="settings-actions">
+                            <button id="save-settings-btn" class="btn-primary btn-large">Save All Credentials</button>
+                        </div>
+                    </div>
+                </div>
+            </section>
+            
+        </main>
+        
+    </div>
+    
+    <!-- Toast notifications -->
+    <div id="toast-container"></div>
+    
+    <!-- Global Script CDNs -->
+    <!-- Marked.js (Markdown renderer) -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+    
+    <!-- PrismJS (Code syntax highlight) -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/prism.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/prism/1.29.0/components/prism-python.min.js"></script>
+    
+    <!-- KaTeX JS and Autorender -->
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/katex.min.js" crossorigin="anonymous"></script>
+    <script src="https://cdn.jsdelivr.net/npm/katex@0.16.8/dist/contrib/auto-render.min.js" crossorigin="anonymous"></script>
+    
+    <!-- Custom application Javascript -->
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,18 @@
+# API Keys and Credentials
+config.json
+.env
+
+# Lecture Slides & Textbooks (Gonzalez textbook is 39MB, exceeds standard push limits)
+documents/
+temp_uploads/
+
+# Python Cache & Environment
+__pycache__/
+*.pyc
+.venv/
+env/
+venv/
+*.log
+
+# Windows Temporary scripts
+create_shortcut.vbs
