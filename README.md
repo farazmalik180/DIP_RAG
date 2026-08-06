@@ -1,5 +1,7 @@
 # Digital Image Processing (DIP) RAG Study Buddy
 
+**Live App:** [https://diprag.streamlit.app/](https://diprag.streamlit.app/)
+
 A desktop-based Retrieval-Augmented Generation (RAG) agent specifically designed to assist MS AI graduate students in preparing for their final exams in **Digital Image Processing (DIP)**. 
 
 This application allows you to index your course slides, textbooks, and notes locally, and then study them through an interactive chat interface, practice quizzes, concept guides, and flashcard decks.
